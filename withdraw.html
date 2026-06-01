@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Bank System</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #d7e3fc, #f3f4f6);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #ffffff;
+      width: 380px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: #2d3436;
+      font-size: 22px;
+    }
+
+    #balance {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      color: #3a506b;
+    }
+
+    input[type="number"] {
+      width: 80%;
+      padding: 8px;
+      border: 1px solid #cfd8dc;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #5c7cfa;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: white;
+      background-color: #5c7cfa;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #4c6ef5;
+      transform: translateY(-1px);
+    }
+
+    .withdraw { background-color: #ef5350; }
+    .withdraw:hover { background-color: #e53935; }
+
+    .deposit { background-color: #43a047; }
+    .deposit:hover { background-color: #388e3c; }
+
+    .inquiry { background-color: #5c7cfa; }
+    .inquiry:hover { background-color: #4c6ef5; }
+
+    .exit { background-color: #78909c; }
+    .exit:hover { background-color: #607d8b; }
+
+    #Output {
+      margin-top: 18px;
+      font-weight: 600;
+      color: #37474f;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Simple Bank System</h1>
+    <p id="balance">Current Balance: $100.00</p>
+
+    <input type="number" id="amount" placeholder="Enter amount" />
+
+    <div class="btn-group">
+      <button class="withdraw" onclick="handleTransaction('withdraw')">Withdraw</button>
+      <button class="deposit" onclick="handleTransaction('deposit')">Deposit</button>
+      <button class="inquiry" onclick="handleTransaction('inquiry')">Balance Inquiry</button>
+      <button class="exit" onclick="handleTransaction('exit')">Exit</button>
+    </div>
+
+    <p id="Output"></p>
+  </div>
+
+  <script>
+    let balance = 100;
+
+    function handleTransaction(action) {
+      const amountInput = document.getElementById("amount");
+      const amount = parseFloat(amountInput.value);
+      let message = "";
+
+      if (action === "exit") {
+        message = "You have exited the system. Thank you for using our service.";
+        document.querySelector(".btn-group").style.display = "none";
+        amountInput.style.display = "none";
+      } else if (action === "inquiry") {
+        message = "Your current balance is $" + balance.toFixed(2);
+      } else if (isNaN(amount) || amount <= 0) {
+        message = "Please enter a valid amount.";
+      } else if (action === "withdraw") {
+        if (amount > balance) {
+          message = "Insufficient balance.";
+        } else {
+          balance -= amount;
+          message = "You withdrew $" + amount.toFixed(2) + ". New balance: $" + balance.toFixed(2);
+        }
+      } else if (action === "deposit") {
+        balance += amount;
+        message = "You deposited $" + amount.toFixed(2) + ". New balance: $" + balance.toFixed(2);
+      }
+
+      document.getElementById("balance").innerText = "Current Balance: $" + balance.toFixed(2);
+      document.getElementById("Output").innerText = message;
+      amountInput.value = "";
+    }
+  </script>
+</body>
+</html>
